@@ -1,0 +1,43 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  
+  # Set the base URL for rewrites
+  RewriteBase /
+  
+  # Don't rewrite if it's a real directory
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Don't rewrite if it's a real file
+  RewriteCond %{REQUEST_FILENAME} !-f
+  
+  # Rewrite all other requests to index.html for SPA routing
+  RewriteRule ^ index.html [QSA,L]
+</IfModule>
+
+# Enable gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Set cache headers for static assets
+<FilesMatch "\.(jpg|jpeg|png|gif|css|js|ico|svg|webp)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "max-age=31536000, public"
+  </IfModule>
+</FilesMatch>
+
+# Set cache headers for HTML
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "max-age=3600, must-revalidate"
+  </IfModule>
+</FilesMatch>

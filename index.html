@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Kernel Institute | Socio-Economic Research & Global Impact</title>
+    <meta name="description"
+        content="Kernel Institute of Socio-Economic Research - Maximizing impact per resource invested through rigorous evaluation and cost-effectiveness analysis.">
+    <meta name="keywords" content="research, development, impact evaluation, socio-economic">
+    <meta name="theme-color" content="#1a3bcc">
+
+    <!-- Fonts (Optimized) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+    </noscript>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="main-header" id="main-header">
+        <div class="header-container">
+            <a onclick="showPage('home')" class="logo">
+                <img src="logo.png" alt="Kernel Logo" class="logo-img" onerror="this.style.display='none'">
+                <svg class="logo-graphic" width="40" height="40" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0; display:none;" id="logo-fallback">
+                    <rect width="56" height="56" rx="5" fill="#1a3bcc"/>
+                    <circle cx="28" cy="26" r="16" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                    <circle cx="28" cy="26" r="10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+                    <line x1="12" y1="26" x2="44" y2="26" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <line x1="28" y1="10" x2="28" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                    <ellipse cx="28" cy="26" rx="20" ry="7" fill="none" stroke="#e63c12" stroke-width="2.5" transform="rotate(-18 28 26)"/>
+                    <path d="M20 32 Q28 14 36 32" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"/>
+                    <line x1="16" y1="32" x2="40" y2="32" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+                    <circle cx="28" cy="26" r="2.5" fill="#fff"/>
+                </svg>
+                <div class="logo-text">
+                    <span class="brand-name">KERNEL</span>
+                    <span class="brand-tagline">Socio-Economic Research</span>
+                </div>
+            </a>
+
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')" class="nav-item active" id="nav-home">Home</a></li>
+                    <li><a onclick="showPage('about')" class="nav-item" id="nav-about">About</a></li>
+                    <li><a onclick="showPage('research')" class="nav-item" id="nav-research">Research</a></li>
+                    <li><a onclick="showPage('academy')" class="nav-item" id="nav-academy">Academy</a></li>
+                    <li><a onclick="showPage('accelerator')" class="nav-item" id="nav-accelerator">Accelerator</a></li>
+                    <li><a onclick="showPage('ai')" class="nav-item" id="nav-ai">AI for Dev</a></li>
+                    <li><a onclick="showPage('team')" class="nav-item" id="nav-team">Team</a></li>
+                    <li><a onclick="showPage('publications')" class="nav-item" id="nav-publications">Publications</a></li>
+                    <li><a onclick="showPage('contact')" class="nav-cta">Get Involved</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('research')">Research</a></li>
+            <li><a onclick="showPage('academy')">Academy</a></li>
+            <li><a onclick="showPage('accelerator')">Accelerator</a></li>
+            <li><a onclick="showPage('ai')">AI for Dev</a></li>
+            <li><a onclick="showPage('team')">Team</a></li>
+            <li><a onclick="showPage('publications')">Publications</a></li>
+            <li><a onclick="showPage('contact')">Get Involved</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=2070');">
+                    <div class="container hero-content">
+                        <span class="label reveal"
+                            style="color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1);">Evidence &middot;
+                            Rigour &middot; Impact</span>
+                        <h1 class="reveal delay-1">Maximizing Impact<br>per Resource Invested</h1>
+                        <p class="reveal delay-2">We help governments and institutions identify what works, measure what
+                            matters, and invest where impact is greatest.</p>
+                        <div class="hero-actions reveal delay-3">
+                            <a onclick="showPage('research')" class="btn primary">Explore Our Research</a>
+                            <a onclick="showPage('about')" class="btn outline">Our Story</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-bar reveal">
+                <div class="container stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="150">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Impact Studies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="24">0</span><span class="stat-plus">M</span>
+                        <span class="stat-label">Lives Influenced</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="12">0</span>
+                        <span class="stat-label">Global Partners</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="98">0</span><span class="stat-plus">%</span>
+                        <span class="stat-label">Policy Uptake</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pillars Section -->
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-header center reveal">
+                        <span class="label">Our Core Model</span>
+                        <h2>Four Pillars of Impact</h2>
+                        <p>Our integrated approach combines rigorous research with practical human capital development
+                            to create a cycle of evidence-based growth.</p>
+                    </div>
+
+                    <div class="pillars-grid">
+                        <div class="pillar-card reveal delay-1">
+                            <div class="pillar-image"
+                                style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070');">
+                            </div>
+                            <div class="pillar-content">
+                                <span class="pillar-num">01</span>
+                                <h3>Research</h3>
+                                <p>The evidence engine. Rigorous, independent, decision-ready impact evaluation and
+                                    cost-effectiveness analysis.</p>
+                                <a onclick="showPage('research')" class="pillar-link">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="pillar-card reveal delay-2">
+                            <div class="pillar-image"
+                                style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070');">
+                            </div>
+                            <div class="pillar-content">
+                                <span class="pillar-num">02</span>
+                                <h3>Academy</h3>
+                                <p>School for jobs and entrepreneurship. Building the human capital that turn graduates
+                                    into economic contributors.</p>
+                                <a onclick="showPage('academy')" class="pillar-link">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="pillar-card reveal delay-3">
+                            <div class="pillar-image"
+                                style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2070');">
+                            </div>
+                            <div class="pillar-content">
+                                <span class="pillar-num">03</span>
+                                <h3>Accelerator</h3>
+                                <p>Seed capital and mentorship for the developing world's most promising early-stage
+                                    entrepreneurs.</p>
+                                <a onclick="showPage('accelerator')" class="pillar-link">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="pillar-card reveal delay-1">
+                            <div class="pillar-image"
+                                style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070');">
+                            </div>
+                            <div class="pillar-content">
+                                <span class="pillar-num">04</span>
+                                <h3>AI for Dev</h3>
+                                <p>Evaluating AI's real impact and ensuring countries lead the AI transition
+                                    responsibly.</p>
+                                <a onclick="showPage('ai')" class="pillar-link">Learn More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission Section -->
+            <section class="content-section alt-bg">
+                <div class="container">
+                    <div class="two-col">
+                        <div class="reveal">
+                            <span class="label">Our Mission</span>
+                            <h2 style="margin-bottom: 24px;">An Independent Institute Built on a Single Conviction</h2>
+                            <p style="margin-bottom: 30px; font-size: 18px; font-weight: 300;">Impact and
+                                cost-effectiveness are not optional features of good policy — they are the foundation.
+                                We exist to help institutions move from "guessing" to "knowing".</p>
+                            <div class="info-card" style="border-top: none; border-left: 4px solid var(--primary);">
+                                <h3 style="font-size: 18px; margin-bottom: 12px;">The Kernel Philosophy</h3>
+                                <p style="font-size: 15px; color: var(--text-muted);">In econometrics, a Kernel is the
+                                    core weighting function that determines what matters. In nature, it is the seed of
+                                    growth. We find the core evidence that powers growth.</p>
+                            </div>
+                        </div>
+                        <div class="reveal delay-2">
+                            <img src="https://images.unsplash.com/photo-1542601098-8fc114e148e2?q=80&w=2070"
+                                class="col-img" alt="Growth and Impact">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="page-about" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="label reveal">Our Story</span>
+                    <h1 class="reveal delay-1">Research That Leads<br>to Action</h1>
+                    <p class="reveal delay-2">Kernel Institute of Socio-Economic Research combines rigorous impact
+                        evaluation with behavioral science to solve the world's most pressing development challenges.
+                    </p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="two-col">
+                        <div class="reveal">
+                            <h2 style="margin-bottom: 20px;">Founded on Rigour</h2>
+                            <p style="margin-bottom: 20px;">We believe that development funding is too precious to be
+                                spent on programmes that haven't been proven to work. Our team of economists and data
+                                scientists work globally to establish causal impact.</p>
+                            <p>From our headquarters in Nairobi to our partners in London and DC, we are building a
+                                global network of evidence-based policy practitioners.</p>
+                        </div>
+                        <div class="reveal delay-2">
+                            <img src="https://images.unsplash.com/photo-1522071823957-09c527762244?q=80&w=2070"
+                                class="col-img" alt="Our Team">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- RESEARCH PAGE -->
+        <div id="page-research" class="page">
+            <section class="page-hero" style="background-color: var(--primary);">
+                <div class="container">
+                    <span class="label reveal"
+                        style="color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1);">Kernel Research</span>
+                    <h1 class="reveal delay-1">The Evidence Engine</h1>
+                    <p class="reveal delay-2">Rigorous, independent, decision-ready impact evaluation and
+                        cost-effectiveness analysis.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-header reveal">
+                        <h2>Our Research Cycle</h2>
+                        <p>We don't just collect data; we build decision frameworks that change how institutions
+                            operate.</p>
+                    </div>
+                    <div class="pillars-grid">
+                        <div class="info-card reveal delay-1">
+                            <span class="ic-num">01</span>
+                            <h3>Diagnose</h3>
+                            <p>Evidence mapping and diagnostic identification of root-cause challenges in policy design.
+                            </p>
+                        </div>
+                        <div class="info-card reveal delay-2">
+                            <span class="ic-num">02</span>
+                            <h3>Design</h3>
+                            <p>Grounding solutions in behavioral science and economic theory to ensure feasibility.</p>
+                        </div>
+                        <div class="info-card reveal delay-3">
+                            <span class="ic-num">03</span>
+                            <h3>Test</h3>
+                            <p>Rigorous piloting using RCTs to Establish causal impact before scaling investments.</p>
+                        </div>
+                        <div class="info-card reveal delay-1">
+                            <span class="ic-num">04</span>
+                            <h3>Measure</h3>
+                            <p>Comprehensive cost-effectiveness analysis to establish ROI per outcome achieved.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ACADEMY PAGE -->
+        <div id="page-academy" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="label reveal">Kernel Academy</span>
+                    <h1 class="reveal delay-1">School for Jobs<br>and Entrepreneurship</h1>
+                    <p class="reveal delay-2">Equipping the next generation of professionals with the human capital
+                        required for global economic participation.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="pillars-grid">
+                        <div class="info-card reveal delay-1">
+                            <div class="pillar-num">Track 01</div>
+                            <h3>Career Launch</h3>
+                            <p>CV development, interview preparation, and direct job matching for university graduates.
+                            </p>
+                        </div>
+                        <div class="info-card reveal delay-2">
+                            <div class="pillar-num">Track 02</div>
+                            <h3>Entrepreneurship</h3>
+                            <p>A 12-week intensive for graduates with high-growth business ideas. Mentorship and seed
+                                pathways.</p>
+                        </div>
+                        <div class="info-card reveal delay-3">
+                            <div class="pillar-num">Track 03</div>
+                            <h3>AI Fellowship</h3>
+                            <p>Equipping policymakers and analysts with the skills to govern and deploy AI responsibly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ACCELERATOR PAGE -->
+        <div id="page-accelerator" class="page">
+            <section class="page-hero" style="background-color: var(--accent);">
+                <div class="container">
+                    <span class="label reveal"
+                        style="color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1);">Kernel
+                        Accelerator</span>
+                    <h1 class="reveal delay-1">Seed. Grow. Employ.</h1>
+                    <p class="reveal delay-2">Structured capital and mentorship for the developing world's most
+                        promising entrepreneurs.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="two-col">
+                        <div class="reveal">
+                            <h2>The Accelerator Promise</h2>
+                            <p style="margin-bottom: 24px;">We don't just fund businesses; we track job creation as the
+                                ultimate success metric. Our accelerator provides the bridge between early-stage
+                                innovation and institutional scale.</p>
+                            <ul class="ic-list">
+                                <li><strong>Seed:</strong> 90-day intensive acceleration with focus on product-market
+                                    fit.</li>
+                                <li><strong>Grow:</strong> Follow-on support for market expansion and institutional
+                                    readiness.</li>
+                                <li><strong>Employ:</strong> Integrated tracking of sustainable job creation metrics.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="reveal delay-2">
+                            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2070"
+                                class="col-img" alt="Entrepreneurship">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- AI PAGE -->
+        <div id="page-ai" class="page">
+            <section class="page-hero" style="background-color: var(--deep-black);">
+                <div class="container">
+                    <span class="label reveal" style="color: var(--accent); background: rgba(230, 60, 18, 0.1);">AI for Development</span>
+                    <h1 class="reveal delay-1">Responsible AI<br>for the Global South</h1>
+                    <p class="reveal delay-2">Ensuring that the AI transition delivers measurable impact in resource-constrained environments.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="pillars-grid">
+                        <div class="info-card reveal delay-1">
+                            <h3>AI Evaluation</h3>
+                            <p>Applying rigorous causal methods to AI deployments in public services to ensure benefit.</p>
+                        </div>
+                        <div class="info-card reveal delay-2">
+                            <h3>Governance & Safety</h3>
+                            <p>Designing regulatory approaches and accountability mechanisms tailored to local policy environments.</p>
+                        </div>
+                        <div class="info-card reveal delay-3">
+                            <h3>Capacity Building</h3>
+                            <p>Equipping civil servants with the technical literacy to understand and govern AI systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TEAM PAGE -->
+        <div id="page-team" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="label reveal">Our Team</span>
+                    <h1 class="reveal delay-1">World-Class<br>Practitioners</h1>
+                    <p class="reveal delay-2">Economists, data scientists, and policy experts united by a passion for evidence-based impact.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="section-header center reveal">
+                        <h2>Leadership</h2>
+                        <p>Meet the team driving Kernel's mission across research, operations, and strategy.</p>
+                    </div>
+
+                    <div class="team-grid">
+                        <div class="team-card reveal delay-1">
+                            <div class="team-image" style="background: linear-gradient(135deg, var(--primary), var(--accent));"></div>
+                            <div class="team-info">
+                                <h3>Dr. Amara Okonkwo</h3>
+                                <p class="team-role">Chief Executive & Founder</p>
+                                <p class="team-bio">Economist with 15+ years in impact evaluation and policy implementation across Sub-Saharan Africa.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal delay-2">
+                            <div class="team-image" style="background: linear-gradient(135deg, #1a3bcc, #667eea);"></div>
+                            <div class="team-info">
+                                <h3>James Mutua</h3>
+                                <p class="team-role">Chief Research Officer</p>
+                                <p class="team-bio">PhD Economist specializing in RCT design and behavioral science applications for development.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal delay-3">
+                            <div class="team-image" style="background: linear-gradient(135deg, var(--accent), #ff6b35);"></div>
+                            <div class="team-info">
+                                <h3>Sarah Chen</h3>
+                                <p class="team-role">Head of Academy</p>
+                                <p class="team-bio">EdTech innovator transforming skills training at scale across emerging markets.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal delay-1">
+                            <div class="team-image" style="background: linear-gradient(135deg, #0f2490, #667eea);"></div>
+                            <div class="team-info">
+                                <h3>Kwame Asante</h3>
+                                <p class="team-role">Head of Accelerator</p>
+                                <p class="team-bio">Serial entrepreneur with track record scaling ventures to 100K+ users across Africa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 80px;" class="reveal">
+                        <h2 style="margin-bottom: 48px;">Our Advisors</h2>
+                        <div class="advisors-grid">
+                            <div class="advisor-item">
+                                <p class="advisor-name">Prof. David Card</p>
+                                <p class="advisor-title">Economics, UC Berkeley</p>
+                            </div>
+                            <div class="advisor-item">
+                                <p class="advisor-name">Dr. Esther Duflo</p>
+                                <p class="advisor-title">Poverty Lab, MIT</p>
+                            </div>
+                            <div class="advisor-item">
+                                <p class="advisor-name">Juliana Rotich</p>
+                                <p class="advisor-title">Founder, BRCK</p>
+                            </div>
+                            <div class="advisor-item">
+                                <p class="advisor-name">Omidyar Network</p>
+                                <p class="advisor-title">Strategic Partner</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PUBLICATIONS PAGE -->
+        <div id="page-publications" class="page">
+            <section class="page-hero" style="background-color: var(--primary);">
+                <div class="container">
+                    <span class="label reveal" style="color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1);">Research Output</span>
+                    <h1 class="reveal delay-1">Publications & Reports</h1>
+                    <p class="reveal delay-2">Rigorous, peer-reviewed research advancing the frontier of impact evaluation and development economics.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="publications-grid">
+                        <div class="publication-card reveal delay-1">
+                            <div class="pub-meta">
+                                <span class="pub-year">2026</span>
+                                <span class="pub-type">Journal Article</span>
+                            </div>
+                            <h3>Cost-Effectiveness of Cash Transfers in Urban Kenya</h3>
+                            <p class="pub-authors">Okonkwo, A., Mutua, J., & Chen, S.</p>
+                            <p class="pub-journal">American Economic Review</p>
+                            <p class="pub-desc">A randomized controlled trial measuring the labor supply response to unconditional cash transfers in 45 Kenyan urban centers, spanning 24 months.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication-card reveal delay-2">
+                            <div class="pub-meta">
+                                <span class="pub-year">2025</span>
+                                <span class="pub-type">White Paper</span>
+                            </div>
+                            <h3>AI Governance in the Global South: A Roadmap</h3>
+                            <p class="pub-authors">Kernel Institute Research Team</p>
+                            <p class="pub-journal">Policy Brief</p>
+                            <p class="pub-desc">Strategic framework for governments implementing AI regulation aligned with development priorities and resource constraints.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication-card reveal delay-3">
+                            <div class="pub-meta">
+                                <span class="pub-year">2025</span>
+                                <span class="pub-type">Research Report</span>
+                            </div>
+                            <h3>Skills Training and Employment: Impact Evaluation Report</h3>
+                            <p class="pub-authors">Academy Research Division</p>
+                            <p class="pub-journal">Kernel Institute</p>
+                            <p class="pub-desc">Comprehensive analysis of 3-year outcomes from our Academy program across 8 countries, tracking employment and income gains.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication-card reveal delay-1">
+                            <div class="pub-meta">
+                                <span class="pub-year">2024</span>
+                                <span class="pub-type">Journal Article</span>
+                            </div>
+                            <h3>Startup Acceleration and Job Creation: Evidence from RCT</h3>
+                            <p class="pub-authors">Asante, K., & Team</p>
+                            <p class="pub-journal">Economic Development & Cultural Change</p>
+                            <p class="pub-desc">Randomized evaluation of business accelerator programs in emerging markets, measuring causal impact on job creation.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication-card reveal delay-2">
+                            <div class="pub-meta">
+                                <span class="pub-year">2024</span>
+                                <span class="pub-type">Policy Brief</span>
+                            </div>
+                            <h3>Evidence-Based Policymaking: A Practitioner's Guide</h3>
+                            <p class="pub-authors">Kernel Institute</p>
+                            <p class="pub-journal">Development Innovation Lab</p>
+                            <p class="pub-desc">Actionable guide for government policymakers implementing rigorous evaluation frameworks into decision-making processes.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+
+                        <div class="publication-card reveal delay-3">
+                            <div class="pub-meta">
+                                <span class="pub-year">2024</span>
+                                <span class="pub-type">Case Study</span>
+                            </div>
+                            <h3>Building Impact: A Case Study in Policy Translation</h3>
+                            <p class="pub-authors">Research & Operations Team</p>
+                            <p class="pub-journal">Kernel Institute</p>
+                            <p class="pub-desc">How Kernel translated research findings into national education policy adoption across three countries, reaching 2M+ students.</p>
+                            <div class="pub-actions">
+                                <a href="#" class="pub-link">Read Paper</a>
+                                <a href="#" class="pub-link secondary">Download PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section alt-bg">
+                <div class="container center-text reveal">
+                    <h2 style="margin-bottom: 24px;">Subscribe to Our Research</h2>
+                    <p style="margin-bottom: 32px; font-size: 16px; color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto;">Stay updated with the latest findings from our research teams. Get quarterly reports, policy briefs, and working papers delivered to your inbox.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn primary">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="page-contact" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <span class="label reveal">Connect</span>
+                    <h1 class="reveal delay-1">Ready to Maximize<br>Impact?</h1>
+                    <p class="reveal delay-2">Whether you are a government, funder, or entrepreneur, let's talk about how evidence can drive your next decision.</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="reveal">
+                            <h2 style="margin-bottom: 32px;">Get in Touch</h2>
+                            <p style="margin-bottom: 32px; font-size: 16px; line-height: 1.8;">We're looking for partners in research, talent development, and entrepreneurial scale-up. Reach out to discuss your challenge.</p>
+
+                            <div class="contact-info-block">
+                                <h3 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 8px; font-weight: 800;">Email</h3>
+                                <a href="mailto:hello@kernel-institute.org" style="font-size: 18px; font-weight: 600;">hello@kernel-institute.org</a>
+                            </div>
+
+                            <div class="contact-info-block">
+                                <h3 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 8px; font-weight: 800;">Headquarters</h3>
+                                <p style="font-size: 16px;">Nairobi, Kenya</p>
+                            </div>
+
+                            <div class="contact-info-block">
+                                <h3 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 8px; font-weight: 800;">Regional Offices</h3>
+                                <p style="font-size: 16px;">London, UK • Washington D.C., USA</p>
+                            </div>
+
+                            <div style="margin-top: 48px;" class="social-links">
+                                <a href="#" class="social-link" title="LinkedIn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.39v-1.2h-2.84v8.37h2.84v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.84M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link" title="Twitter">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M22.46 6c-.87.39-1.8.65-2.77.77 1-6 3.93-1.19 4.73-2.12-1.07.63-2.26 1.09-3.53 1.35zm-4.77 4c0 .14 0 .28 0 .43 0 4.25-3.24 9.16-9.16 9.16-1.82 0-3.51-.53-4.94-1.45 1.19.08 2.25.12 3.54-.3-2.36-.68-4.29-2.6-5.06-5.09.72.22 1.5.34 2.3.34-1.4-1.01-2.32-2.84-2.32-4.84 0-1.07.28-2.07.76-2.93 2.54 3.13 6.34 5.19 10.61 5.41-.45-2.16 1.01-4.05 3.13-4.05 1.84 0 3.51 1.23 4.27 2.94.84-.16 1.63-.46 2.34-.87-.28.87-.87 1.6-1.63 2.06.74-.09 1.45-.29 2.1-.58-.49.73-1.1 1.37-1.81 1.88z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="reveal delay-2">
+                            <form id="contact-form" class="contact-form">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name *</label>
+                                    <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Work Email *</label>
+                                    <input type="email" id="contact-email" name="email" placeholder="your@organization.org" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-org">Organization</label>
+                                    <input type="text" id="contact-org" name="organization" placeholder="Organization name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-message">How can we help? *</label>
+                                    <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your challenge..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn primary" style="width:100%;">Send Message</button>
+                                <p class="form-note">We'll get back to you within 48 hours.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="brand-name" style="color: white; margin-bottom: 12px;">KERNEL</h2>
+                    <p style="margin-bottom: 24px;">Institute of Socio-Economic Research. Turning evidence into high-impact decisions for governments, funders, and communities across the developing world.</p>
+                    <div class="footer-social">
+                        <a href="#" title="LinkedIn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.39v-1.2h-2.84v8.37h2.84v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.84M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                            </svg>
+                        </a>
+                        <a href="#" title="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.46 6c-.87.39-1.8.65-2.77.77 1-6 3.93-1.19 4.73-2.12-1.07.63-2.26 1.09-3.53 1.35zm-4.77 4c0 .14 0 .28 0 .43 0 4.25-3.24 9.16-9.16 9.16-1.82 0-3.51-.53-4.94-1.45 1.19.08 2.25.12 3.54-.3-2.36-.68-4.29-2.6-5.06-5.09.72.22 1.5.34 2.3.34-1.4-1.01-2.32-2.84-2.32-4.84 0-1.07.28-2.07.76-2.93 2.54 3.13 6.34 5.19 10.61 5.41-.45-2.16 1.01-4.05 3.13-4.05 1.84 0 3.51 1.23 4.27 2.94.84-.16 1.63-.46 2.34-.87-.28.87-.87 1.6-1.63 2.06.74-.09 1.45-.29 2.1-.58-.49.73-1.1 1.37-1.81 1.88z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Institute</h4>
+                    <a onclick="showPage('about')">Who We Are</a>
+                    <a onclick="showPage('team')">Our Team</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Programmes</h4>
+                    <a onclick="showPage('research')">Research</a>
+                    <a onclick="showPage('academy')">Academy</a>
+                    <a onclick="showPage('accelerator')">Accelerator</a>
+                    <a onclick="showPage('ai')">AI for Dev</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a onclick="showPage('publications')">Publications</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Impact Reports</a>
+                    <a onclick="showPage('contact')">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kernel Institute of Socio-Economic Research. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
