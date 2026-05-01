@@ -1,515 +1,165 @@
-/**
- * KERNEL INSTITUTE — PRODUCTION-READY INTERACTIVITY V2
- * Modern animations, smooth interactions, form validation
- */
-
-document.addEventListener('DOMContentLoaded', () => {
-    // ==========================================
-    // LOGO FALLBACK
-    // ==========================================
-    const logoImg = document.querySelector('.logo-img');
-    const logoFallback = document.getElementById('logo-fallback');
-    
-    if (logoImg && logoFallback) {
-        logoImg.addEventListener('error', () => {
-            logoImg.style.display = 'none';
-            logoFallback.style.display = 'block';
-        });
-    }
-
-    // ==========================================
-    // 1. PAGE SWITCHING LOGIC (SPA)
-    // ==========================================
-    window.showPage = function(pageId) {
-        // Prevent duplicate navigation
-        if (currentPage === pageId) return;
-        currentPage = pageId;
-
-        // Hide all pages with fade-out
-        const pages = document.querySelectorAll('.page');
-        pages.forEach(page => page.classList.remove('active'));
-
-        // Show target page with fade-in
-        const targetPage = document.getElementById(`page-${pageId}`);
-        if (targetPage) {
-            targetPage.classList.add('active');
-
-            // Smooth scroll to top
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-
-            // Re-trigger reveal animations for new page
-            setTimeout(() => refreshReveal(), 100);
-
-            // Update URL (for deep linking)
-            window.history.pushState(null, null, `#${pageId}`);
-        }
-
-        // Update nav active state
-        updateNavActiveState(pageId);
-
-        // Handle header transparency (transparent on home, solid on others)
-        const header = document.getElementById('main-header');
-        if (pageId === 'home') {
-            header.classList.remove('internal');
-            updateHeaderScroll();
-        } else {
-            header.classList.add('internal');
-        }
-
-        // Close mobile nav if open
-        closeMobileNav();
-    };
-
-    let currentPage = 'home';
-
-    // ==========================================
-    // 2. NAVIGATION ACTIVE STATE
-    // ==========================================
-    function updateNavActiveState(pageId) {
-        const navItems = document.querySelectorAll('.nav-item');
-        navItems.forEach(item => item.classList.remove('active'));
-
-        const activeNav = document.getElementById(`nav-${pageId}`);
-        if (activeNav) {
-            activeNav.classList.add('active');
-        }
-    }
-
-    // ==========================================
-    // 3. STICKY HEADER WITH SCROLL DETECTION
-    // ==========================================
-    const header = document.getElementById('main-header');
-    let lastScrollY = 0;
-
-    function updateHeaderScroll() {
-        if (header.classList.contains('internal')) return;
-
-        if (window.scrollY > 50) {
-            if (!header.classList.contains('scrolled')) {
-                header.classList.add('scrolled');
-            }
-        } else {
-            if (header.classList.contains('scrolled')) {
-                header.classList.remove('scrolled');
-            }
-        }
-
-        lastScrollY = window.scrollY;
-    }
-
-    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-
-    // ==========================================
-    // 4. SCROLL REVEAL ANIMATIONS
-    // ==========================================
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -80px 0px'
-    };
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, revealOptions);
-
-    function refreshReveal() {
-        const reveals = document.querySelectorAll('.reveal:not(.revealed)');
-        reveals.forEach(el => revealObserver.observe(el));
-    }
-
-    // Initial reveal setup
-    refreshReveal();
-
-    // ==========================================
-    // 5. STATS COUNTER ANIMATION
-    // ==========================================
-    const statNumbers = document.querySelectorAll('.stat-number');
-    const countObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const target = parseInt(entry.target.getAttribute('data-target'));
-                const hasText = entry.target.nextElementSibling && entry.target.nextElementSibling.textContent;
-                animateCount(entry.target, target, hasText ? 250 : 0);
-                countObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.8 });
-
-    statNumbers.forEach(num => countObserver.observe(num));
-
-    function animateCount(el, target, offset = 0) {
-        let current = 0;
-        const duration = 2000;
-        const step = target / (duration / 16);
-        const startTime = Date.now() + offset;
-
-        function update() {
-            const elapsed = Date.now() - startTime;
-            if (elapsed < 0) {
-                requestAnimationFrame(update);
-                return;
-            }
-
-            current += step;
-            if (current >= target) {
-                el.textContent = target;
-            } else {
-                el.textContent = Math.floor(current);
-                requestAnimationFrame(update);
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    // ==========================================
-    // 6. MOBILE MENU TOGGLE
-    // ==========================================
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-
-    menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('active');
-        mobileNav.classList.toggle('active');
-
-        if (mobileNav.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-    });
-
-    function closeMobileNav() {
-        menuToggle.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    // Close mobile nav when clicking a link
-    const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', closeMobileNav);
-    });
-
-    // Close mobile nav when pressing Escape
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
-            closeMobileNav();
-        }
-    });
-
-    // ==========================================
-    // 7. CONTACT FORM VALIDATION & SUBMISSION
-    // ==========================================
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', handleContactFormSubmit);
-    }
-
-    function handleContactFormSubmit(e) {
-        e.preventDefault();
-
-        const form = e.target;
-        const btn = form.querySelector('button');
-        const originalText = btn.textContent;
-
-        // Validate form
-        if (!validateForm(form)) {
-            showFormError(btn, 'Please fill in all required fields correctly');
-            return;
-        }
-
-        // Submit animation
-        btn.disabled = true;
-        btn.textContent = 'Sending...';
-        btn.style.opacity = '0.7';
-
-        // Simulate API call
-        setTimeout(() => {
-            // Success state
-            btn.textContent = '✓ Message Sent';
-            btn.style.backgroundColor = '#28a745';
-            btn.style.opacity = '1';
-
-            // Reset form
-            form.reset();
-
-            // Show success message
-            showFormSuccess(form);
-
-            // Reset button after delay
-            setTimeout(() => {
-                btn.disabled = false;
-                btn.textContent = originalText;
-                btn.style.backgroundColor = '';
-                btn.style.opacity = '';
-            }, 3000);
-        }, 1200);
-    }
-
-    function validateForm(form) {
-        const email = form.querySelector('input[type="email"]');
-        const name = form.querySelector('input[type="text"]');
-        const message = form.querySelector('textarea');
-
-        let isValid = true;
-
-        if (!name || !name.value.trim()) {
-            isValid = false;
-        }
-
-        if (!email || !isValidEmail(email.value)) {
-            isValid = false;
-        }
-
-        if (!message || !message.value.trim()) {
-            isValid = false;
-        }
-
-        return isValid;
-    }
-
-    function isValidEmail(email) {
-        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return regex.test(email);
-    }
-
-    function showFormError(btn, message) {
-        const originalText = btn.textContent;
-        btn.style.backgroundColor = '#dc3545';
-        btn.textContent = message;
-
-        setTimeout(() => {
-            btn.style.backgroundColor = '';
-            btn.textContent = originalText;
-        }, 3000);
-    }
-
-    function showFormSuccess(form) {
-        const successMsg = document.createElement('div');
-        successMsg.style.cssText = `
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--white);
-            padding: 32px 48px;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            z-index: 10000;
-            text-align: center;
-            animation: slideInUp 0.4s ease;
-        `;
-        successMsg.innerHTML = `
-            <div style="font-size: 48px; margin-bottom: 16px;">✓</div>
-            <h3 style="margin-bottom: 8px;">Thank you!</h3>
-            <p style="color: var(--text-muted); margin: 0;">We'll get back to you within 48 hours.</p>
-        `;
-        document.body.appendChild(successMsg);
-
-        setTimeout(() => {
-            successMsg.style.animation = 'slideOutDown 0.4s ease';
-            setTimeout(() => successMsg.remove(), 400);
-        }, 2000);
-    }
-
-    // ==========================================
-    // 8. NEWSLETTER FORM
-    // ==========================================
-    const newsletterForm = document.getElementById('newsletter-form');
-    if (newsletterForm) {
-        newsletterForm.addEventListener('submit', handleNewsletterSubmit);
-    }
-
-    function handleNewsletterSubmit(e) {
-        e.preventDefault();
-
-        const form = e.target;
-        const input = form.querySelector('input[type="email"]');
-        const btn = form.querySelector('button');
-        const originalText = btn.textContent;
-
-        if (!isValidEmail(input.value)) {
-            input.style.borderColor = '#dc3545';
-            return;
-        }
-
-        input.style.borderColor = '';
-        btn.disabled = true;
-        btn.textContent = 'Subscribing...';
-
-        setTimeout(() => {
-            btn.textContent = '✓ Subscribed';
-            input.value = '';
-
-            setTimeout(() => {
-                btn.disabled = false;
-                btn.textContent = originalText;
-            }, 2000);
-        }, 800);
-    }
-
-    // ==========================================
-    // 9. DEEP LINKING / INITIAL PAGE LOAD
-    // ==========================================
-    const hash = window.location.hash.substring(1);
-    const validPages = ['home', 'about', 'research', 'academy', 'accelerator', 'ai', 'team', 'publications', 'contact'];
-
-    if (hash && validPages.includes(hash)) {
-        showPage(hash);
-    } else {
-        showPage('home');
-    }
-
-    // ==========================================
-    // 10. KEYBOARD NAVIGATION
-    // ==========================================
-    document.addEventListener('keydown', (e) => {
-        // Ctrl/Cmd + K to focus search (future enhancement)
-        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-            e.preventDefault();
-            // Future: focus search input
-        }
-    });
-
-    // ==========================================
-    // 11. PERFORMANCE: LAZY LOAD IMAGES
-    // ==========================================
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const img = entry.target;
-                    if (img.dataset.src) {
-                        img.src = img.dataset.src;
-                        img.removeAttribute('data-src');
-                    }
-                    observer.unobserve(img);
-                }
-            });
-        });
-
-        document.querySelectorAll('img[data-src]').forEach(img => {
-            imageObserver.observe(img);
-        });
-    }
-
-    // ==========================================
-    // 12. SMOOTH SCROLL BEHAVIOR ENHANCEMENT
-    // ==========================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if (href === '#') return;
-
-            e.preventDefault();
-
-            const target = document.querySelector(href);
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-
-    // ==========================================
-    // 13. ANIMATIONS CSS KEYFRAME INJECTION
-    // ==========================================
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes slideOutDown {
-            from {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            to {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-        }
-    `;
-    document.head.appendChild(style);
-
-    // ==========================================
-    // 14. ACCESSIBILITY: FOCUS MANAGEMENT
-    // ==========================================
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
-            document.body.classList.add('keyboard-nav');
-        }
-    });
-
-    document.addEventListener('mousedown', () => {
-        document.body.classList.remove('keyboard-nav');
-    });
-
-    // ==========================================
-    // 15. PERFORMANCE MONITORING (Optional)
-    // ==========================================
-    if (window.performance && window.performance.timing) {
-        window.addEventListener('load', () => {
-            const perfData = window.performance.timing;
-            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-            console.log(`Page Load Time: ${pageLoadTime}ms`);
-        });
-    }
-
-    // ==========================================
-    // 16. INITIALIZATION LOG
-    // ==========================================
-    console.log('✓ Kernel Institute website initialized successfully');
-    console.log('✓ Pages: home, about, research, academy, accelerator, ai, team, publications, contact');
-    console.log('✓ Features: SPA routing, animations, form validation, mobile nav');
-});
-
-// ==========================================
-// GLOBAL UTILITY FUNCTIONS
-// ==========================================
-
-/**
- * Debounce function for performance optimization
- */
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
+var cur=0,tot=3,timer,dur=6500;
+function upd(n){
+  document.querySelectorAll('.slide').forEach(function(s,i){s.classList.toggle('active',i===n);});
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===n);});
+  document.getElementById('hnum').textContent=String(n+1).padStart(2,'0')+' / 0'+tot;
+  cur=n; startPb();
+}
+function next(){clearInterval(timer);upd((cur+1)%tot);autoPlay();}
+function prev(){clearInterval(timer);upd((cur+tot-1)%tot);autoPlay();}
+function goTo(i){if(i===cur)return;clearInterval(timer);upd(i);autoPlay();}
+function startPb(){
+  var b=document.getElementById('pb');
+  b.style.transition='none';b.style.width='0%';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    b.style.transition='width '+dur+'ms linear';b.style.width='100%';
+  });});
+}
+function autoPlay(){timer=setInterval(function(){upd((cur+1)%tot);},dur);}
+startPb();autoPlay();
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var el=document.getElementById('page-'+id);
+  if(el){el.classList.add('active');}
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
+  var navEl=document.getElementById('nav-'+id);
+  if(navEl){navEl.classList.add('active');}
+  window.scrollTo(0,0);
+  // If navigating to work page, show first tab
+  if(id==='work'){switchTab('ai');}
 }
 
-/**
- * Throttle function for performance optimization
- */
-function throttle(func, limit) {
-    let inThrottle;
-    return function(...args) {
-        if (!inThrottle) {
-            func.apply(this, args);
-            inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
-        }
-    };
+// ── EXPERTISE PAGE TABS ──
+function switchTab(area){
+  document.querySelectorAll('.exp-panel').forEach(function(p){p.style.display='none';});
+  document.querySelectorAll('.exp-tab').forEach(function(t){
+    t.style.borderBottomColor='transparent';
+    t.style.color='var(--mid)';
+    t.style.fontWeight='400';
+  });
+  var panel=document.getElementById('panel-'+area);
+  if(panel){panel.style.display='block';}
+  var tab=document.getElementById('tab-'+area);
+  if(tab){
+    tab.style.borderBottomColor='var(--blue)';
+    tab.style.color='var(--blue)';
+    tab.style.fontWeight='500';
+  }
+}
+
+// ── LANDING PAGE EXPERTISE PANEL ──
+var expertiseData = {
+  ai: {
+    title: 'AI &amp; Digital Transformation',
+    intro: 'We evaluate what AI actually delivers — and build the governance capacity to manage it responsibly. From AI system impact evaluations to safety frameworks to practitioner training, Kernel brings rigorous evidence to AI adoption in developing-country contexts.',
+    services: [
+      { icon:'🔬', name:'AI Evaluation', desc:'Causal impact evaluation of AI deployments in public services — establishing whether AI systems actually work, for whom, and at what cost.' },
+      { icon:'⚖️', name:'AI Governance &amp; Safety', desc:'Risk frameworks, procurement standards, and accountability mechanisms designed for developing-country AI governance realities.' },
+      { icon:'🎓', name:'AI Practitioners Programme', desc:'Structured training that equips policymakers and civil servants with the skills to understand, scrutinise, and govern AI systems.' }
+    ]
+  },
+  education: {
+    title: 'Education',
+    intro: 'From early childhood through workforce pathways, Kernel evaluates which education investments deliver the greatest learning and economic returns — generating the evidence policymakers and funders need to spend smarter.',
+    services: [
+      { icon:'🧒', name:'Early Childhood Education', desc:'Rigorous evaluation of ECD programmes for developmental outcomes, equity, and cost per child reached — the highest-return investment in development.' },
+      { icon:'📚', name:'School Quality &amp; Learning', desc:'We identify which school-level interventions produce measurable gains in literacy and numeracy per dollar invested.' },
+      { icon:'🎯', name:'Tertiary to Employment', desc:'Evaluation of the links between higher education, skills training, and employment — what actually converts degrees into jobs.' }
+    ]
+  },
+  behavioural: {
+    title: 'Behavioural Science &amp; Nudge Design',
+    intro: 'A well-designed nudge can achieve the same outcome as an expensive programme at a fraction of the cost. Kernel diagnoses behavioural barriers, designs interventions, and rigorously tests what produces the greatest change at the lowest cost.',
+    services: [
+      { icon:'🧠', name:'Behavioural Diagnostics', desc:'Mapping the cognitive barriers and decision-point failures that drive the problem — identifying where a low-cost nudge can produce high-value change.' },
+      { icon:'🎲', name:'Nudge Design &amp; A/B Testing', desc:'Design, test, and iterate low-cost interventions using randomised trials to find what works best.' },
+      { icon:'🏛️', name:'Choice Architecture &amp; Policy Design', desc:'Redesigning public programmes using choice architecture — guiding citizens toward better outcomes without restricting freedom.' }
+    ]
+  },
+  governance: {
+    title: 'Governance',
+    intro: 'Strong governance is not only about accountability — it is about performance. Kernel works with governments to strengthen the systems, incentives, and structures that drive effective public service delivery, integrating cost-effectiveness analysis into every reform.',
+    services: [
+      { icon:'📊', name:'Institutional Performance', desc:'Diagnosing what drives and what blocks effective institutional performance — identifying high-leverage, evidence-based reform opportunities.' },
+      { icon:'💰', name:'Public Financial Management', desc:'Helping governments spend better — analysing budget efficiency and building the evidence base for higher-value public investment decisions.' },
+      { icon:'🔍', name:'Accountability &amp; Anti-Corruption', desc:'Designing accountability systems and anti-corruption frameworks that create genuine incentives for transparent, performance-oriented governance.' }
+    ]
+  },
+  agriculture: {
+    title: 'Agriculture',
+    intro: 'Agriculture employs the majority of working people in many developing countries yet generates persistently low returns. Kernel identifies which interventions deliver the highest income gains per resource invested — in the specific contexts where they are deployed.',
+    services: [
+      { icon:'🌾', name:'Agricultural Intervention Evaluation', desc:'Rigorous causal evaluation of extension services, input subsidies, irrigation schemes — establishing which produce real income and productivity gains.' },
+      { icon:'🌍', name:'Climate-Smart Agriculture', desc:'Evaluating which climate-smart practices deliver the strongest combination of income maintenance, resilience, and sustainability.' },
+      { icon:'🤝', name:'Market Linkages &amp; Cooperatives', desc:'Assessing which market linkage and cooperative models actually increase farmer income, and by how much.' }
+    ]
+  },
+  jobs: {
+    title: 'Quality Jobs',
+    intro: 'The developing world does not lack people who want to work — it lacks the infrastructure of opportunity. Kernel evaluates which labour market interventions produce the most durable employment outcomes, at a cost institutions can replicate and scale.',
+    services: [
+      { icon:'📈', name:'Labour Market Analysis', desc:'Identifying structural barriers and highest-return opportunities for job creation — the evidence base for employment policy decisions.' },
+      { icon:'🛠️', name:'Skills &amp; Training Evaluation', desc:'Evaluating whether training programmes produce jobs — measuring placement rates, income gains, and cost per employed graduate.' },
+      { icon:'🏢', name:'Enterprise &amp; Entrepreneurship', desc:'Evaluating business development support and access-to-finance programmes for job creation per unit of investment.' }
+    ]
+  },
+  health: {
+    title: 'Health',
+    intro: 'Health systems face enormous need and constrained budgets. Kernel helps policymakers and funders make smarter resource allocation decisions — identifying which health interventions deliver the greatest health gains per dollar in their specific context.',
+    services: [
+      { icon:'🏥', name:'Health System Cost-Effectiveness', desc:'Evaluating health interventions — from CHW programmes to UHC benefit packages — for cost per DALY averted in real-world delivery contexts.' },
+      { icon:'🤱', name:'Maternal &amp; Child Health', desc:'Impact evaluation of maternal health, nutrition, and child survival programmes — the cost-effectiveness evidence health ministries need to scale.' },
+      { icon:'🧬', name:'Mental Health &amp; Social Care', desc:'Rigorous evaluation of mental health and social care interventions — building the evidence base in an underfunded, underevaluated field.' }
+    ]
+  },
+  fragility: {
+    title: 'Fragility, Conflict &amp; Violence',
+    intro: 'Fragile and conflict-affected settings are where rigorous evidence is most needed and hardest to generate. Kernel has the methodology and field experience to produce decision-ready evidence even where standard research approaches are impossible.',
+    services: [
+      { icon:'🕊️', name:'Conflict Sensitivity &amp; Programming', desc:'Conflict analysis, do-no-harm assessments, and evaluation frameworks adapted for fragile and conflict-affected operating environments.' },
+      { icon:'🏗️', name:'Resilience &amp; Humanitarian Response', desc:'Cost-effectiveness evaluation of resilience programmes and humanitarian response — which interventions produce the most durable recovery outcomes.' },
+      { icon:'👁️', name:'Violence Prevention &amp; Social Cohesion', desc:'Evaluating violence prevention, GBV, and social cohesion programmes using methods adapted for sensitive and complex contexts.' }
+    ]
+  }
+};
+
+function showExpertise(area){
+  var data = expertiseData[area];
+  if(!data) return;
+  var panel = document.getElementById('expertise-panel');
+  var header = document.getElementById('ep-header');
+  var body = document.getElementById('ep-body');
+  header.innerHTML = '<div style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);font-weight:500;margin-bottom:10px;">Our Expertise</div><h2 style="font-family:\'Playfair Display\',serif;font-size:32px;font-weight:900;color:var(--blue-dark);">'+data.title+'</h2>';
+  var cards = data.services.map(function(s){
+    return '<div style="background:#fff;border:1.5px solid var(--border);padding:28px 24px;border-top:3px solid var(--blue);">'
+      +'<div style="font-size:30px;margin-bottom:12px;">'+s.icon+'</div>'
+      +'<div style="font-family:\'Playfair Display\',serif;font-size:17px;font-weight:700;color:var(--blue-dark);margin-bottom:10px;">'+s.name+'</div>'
+      +'<p style="font-size:13px;color:var(--mid);line-height:1.65;font-weight:300;margin-bottom:18px;">'+s.desc+'</p>'
+      +'<button onclick="showPage(\'involved\')" style="background:var(--blue);color:#fff;border:none;padding:9px 16px;font-size:12px;font-weight:500;cursor:pointer;font-family:\'DM Sans\',sans-serif;width:100%;">Request Service →</button>'
+      +'</div>';
+  }).join('');
+  body.innerHTML = '<p style="font-size:15px;color:var(--mid);font-weight:300;max-width:720px;line-height:1.75;margin-bottom:36px;">'+data.intro+'</p>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">'+cards+'</div>'
+    +'<div style="margin-top:24px;"><button onclick="showPage(\'work\');switchTab(\''+area+'\')" style="background:none;border:1.5px solid var(--blue);color:var(--blue);padding:10px 20px;font-size:13px;font-weight:500;cursor:pointer;font-family:\'DM Sans\',sans-serif;">Explore Full '+data.title+' Expertise →</button></div>';
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  // Highlight the clicked tile
+  document.querySelectorAll('.fi').forEach(function(f){f.style.background='';});
+}
+
+function closeExpertise(){
+  document.getElementById('expertise-panel').style.display='none';
+}
+
+// ── MOBILE NAV ──
+function toggleMobileNav(){
+  var nav = document.getElementById('nav-links');
+  var btn = document.getElementById('hamburger');
+  var isOpen = nav.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
+function closeMobileNav(){
+  document.getElementById('nav-links').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
 }
